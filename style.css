@@ -1,0 +1,282 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+body * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+img {
+  pointer-events: none;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+body {
+  margin: 0;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #ffffff;
+}
+
+.background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -3;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.13), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(255,255,255,0.08), transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.title {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: clamp(28px, 7vw, 42px);
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.65);
+}
+
+.question-container {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  width: clamp(300px, 32vw, 360px);
+  color: #ffffff;
+}
+
+.question-container h2 {
+  color: #ffffff;
+  text-shadow: 0 3px 14px rgba(0,0,0,0.55);
+}
+
+.image {
+  width: 120px;
+  margin-bottom: 10px;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  border-radius: 14px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 50px;
+}
+
+/* DON'T TOUCH THE NO BUTTON MOVEMENT */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  position: absolute;
+  transition: transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+button:focus,
+button:active,
+button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+#yesBtn {
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  left: 40px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+  0 0 12px rgba(255,255,255,0.20),
+  0 0 24px rgba(255,255,255,0.10);
+
+  transition: all 0.25s ease;
+}
+
+#yesBtn:hover {
+  border-color: #ffffff;
+
+  box-shadow:
+    0 0 25px rgba(255,255,255,0.35),
+    0 0 50px rgba(255,255,255,0.20);
+
+  transform: scale(1.08);
+}
+
+#noBtn {
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  right: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.footer {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.accepted-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.accepted-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  width: fit-content;
+  max-width: 90vw;
+  color: #ffffff;
+  animation: popupCard 0.7s ease forwards;
+}
+
+.accepted-title {
+  font-size: clamp(28px, 6vw, 42px);
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.65);
+}
+
+.accepted-gif {
+  display: block;
+  width: min(320px, 80vw);
+  border-radius: 15px;
+  margin: 0 auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.accepted-text {
+  margin-top: 20px;
+  font-size: clamp(16px, 4vw, 20px);
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .question-container {
+    max-width: calc(100vw - 30px);
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .image {
+    width: 95px;
+  }
+
+  .accepted-card {
+    padding: 26px;
+  }
+
+  .accepted-gif {
+    width: min(300px, 78vw);
+  }
+
+  .footer {
+    font-size: 11px;
+  }
+}
+
+@keyframes popupCard {
+  from {
+    opacity: 0;
+    transform: scale(0.75) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animation area styling inside the card */
+#animation-container {
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Card ekatama match wenna glow ekak ganna */
+    filter: drop-shadow(0 10px 20px rgba(157, 78, 221, 0.2));
+}
+
+#animation-container canvas {
+    display: block;
+    outline: none;
+}
